@@ -15,19 +15,36 @@ export default function TermDates() {
 
     useEffect(() => {
         if (!isFetched.current) {
+            const sortTermsByDuration = (body) => {
+                const months = {
+                    Jan: 0, Feb: 1, Mar: 2, Apr: 3,
+                    May: 4, Jun: 5, Jul: 6, Aug: 7,
+                    Sep: 8, Oct: 9, Nov: 10, Dec: 11
+                };
+
+                return [...body].sort((a, b) => {
+                    const getDate = (duration) => {
+                        const [month, year] = duration.split(' - ')[0].split(' ');
+                        return Number(year) * 12 + months[month];
+                    };
+
+                    return getDate(a.duration) - getDate(b.duration);
+                });
+            };
             fetch(`${process.env.REACT_APP_URL_APP_PATH}/classrooms/termdates/${process.env.REACT_APP_CURRENT_TERM_YEAR}`)
                 .then(response => response.json())
                 .then(result => {
                     if (!result?.body) return;
-                    setTermDates(result.body);
-                    console.log("Fetching data...");
+                    // sort term dates according to term duration 
+                    const sortedTerms = sortTermsByDuration(result.body);
+                    setTermDates(sortedTerms);
+                    console.log(`Fetching data... ${JSON.stringify(termDates)}`);
                     isFetched.current = true;
                     if (result.body != null) {
                         const foundTerm = result.body.find(term => term.is_current_term);
                         if (foundTerm) setCurrentTerm(foundTerm);
                     }
                     console.log("Finish Fetching Data .....");
-
                 }).catch(error => {
                     console.log(error);
                     navigate("/error")
