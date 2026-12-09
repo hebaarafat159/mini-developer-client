@@ -8,11 +8,11 @@ import instagram_icon from '../assets/instagram_icon.png'
 
 export default function FooterContactUs() {
     return (
-        <Stack direction="column" sx={{  justifyContent: 'center', alignItems: 'center'}} >
-            <Link href="/" sx={{ display: 'flex',justifyContent: 'center', alignItems: 'center' }}>
+        <Stack direction="column" sx={{ justifyContent: 'center', alignItems: 'center' }} >
+            <Link href="/" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 <img src={app_logo} loading="lazy" alt="Home" width={'20%'} height={'auto'} />
             </Link>
-            <Grid item xs={8} sx={{ display: 'flex', direction: 'row', justifyContent: 'center', alignItems: 'center'}}>
+            <Grid item xs={8} sx={{ display: 'flex', direction: 'row', justifyContent: 'center', alignItems: 'center' }}>
 
                 <a href={process.env.REACT_APP_CONTACT_US_WHATS_APP}
                     className="whatsapp social">
@@ -35,6 +35,7 @@ export default function FooterContactUs() {
                 </a>
             </Grid>
             <Typography variant='p' style={{ textAlign: 'center', fontSize: 12, padding: '2vmin' }}>©2023 by Mini Developer.</Typography>
+            <Typography variant='p' style={{ textAlign: 'center', fontSize: 10, padding: '0.5vmin' }}> <Link sx={{ color: 'black', textDecoration: 'underline' }} href="/pdf/Mini_Developer_Safeguarding_Policy.pdf">Safeguarding Policy</Link></Typography>
         </Stack>
 
     )
