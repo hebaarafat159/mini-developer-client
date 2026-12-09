@@ -97,10 +97,10 @@ export default function Home() {
                 {/* News Events */}
                 <Stack direction="row" >
                     <Grid container columns={{ xs: 2, sm: 8, md: 12 }} className={'page_content_dark'}>
-                        <Grid item sm={12} md={6}  sx={{ display:'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item sm={12} md={6} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                             <img src={news_img} loading="lazy" alt="" width={'80%'} />
                         </Grid>
-                        <Grid item sm={12} md={6} sx={{ display:'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item sm={12} md={6} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                             <Stack direction="column" spacing={2} sx={{ justifyContent: 'center', alignItems: 'center' }} width={'80%'} >
                                 <Typography component="h3" variant='h4' style={{ color: '#fed677', textAlign: 'center', fontWeight: 'bold' }}> News & Events </Typography>
                                 <Typography component="h5" variant='h5' style={{ color: '#ed7d45', textAlign: 'center', fontWeight: 'bold' }}> Vacancies Available in our Online and In-person Classes </Typography>
@@ -111,9 +111,9 @@ export default function Home() {
                                     <FreeTrialButton course={null} />
                                 </Stack>
 
-                                <Typography component="h5" variant='h5' style={{ color: '#ed7d45', textAlign: 'center', fontWeight: 'bold' }}> Coding Partnerships </Typography>
-                                <Typography component="p" variant='p' style={{ color: 'white', textAlign: 'center' }}> Mini Developer provides the Coding club for Secondary school students at <br /> Harris Academy St John's Wood (starting from January 2026) <br /> and Palm Global Academy (starting from April 2025).</Typography>
-                                <Typography component="p" variant='p' style={{ color: 'white', textAlign: 'center' }}> Proud to collaborate in educating, inspiring and preparing children for the digital future. </Typography>
+                                {/* <Typography component="h5" variant='h5' style={{ color: '#ed7d45', textAlign: 'center', fontWeight: 'bold' }}> Coding Partnerships </Typography> */}
+                                {/* <Typography component="p" variant='p' style={{ color: 'white', textAlign: 'center' }}> Mini Developer provides the Coding club for Secondary school students at <br /> Harris Academy St John's Wood (starting from January 2026) <br /> and Palm Global Academy (starting from April 2025).</Typography> */}
+                                {/* <Typography component="p" variant='p' style={{ color: 'white', textAlign: 'center' }}> Proud to collaborate in educating, inspiring and preparing children for the digital future. </Typography> */}
 
                             </Stack>
                         </Grid>
@@ -121,15 +121,15 @@ export default function Home() {
                 </Stack>
 
                 {/* Testimonial */}
-                <Stack direction="column" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '4vmin'}} >
+                <Stack direction="column" sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '4vmin' }} >
                     <Grid container columns={{ xs: 2, sm: 8, md: 12 }} className={'page_content'}>
-                        <Grid item  sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Typography component="h3" variant='h4' style={{alignItems: 'center', textAlign: 'center', color: '#4682b4', fontWeight: 'bold'}}> Do you know what our Customers say about us?  </Typography>
+                        <Grid item sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <Typography component="h3" variant='h4' style={{ alignItems: 'center', textAlign: 'center', color: '#4682b4', fontWeight: 'bold' }}> Do you know what our Customers say about us?  </Typography>
                         </Grid>
 
                     </Grid>
                     <Stack spacing={2} sx={{ justifyContent: 'center', alignItems: 'center' }} >
-                         <Grid item xs={4} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item xs={4} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                             <Button
                                 variant="contained"
                                 className={'blue_btn'}
@@ -137,7 +137,7 @@ export default function Home() {
                             > See More </Button>
                         </Grid>
                         <Grid container columns={{ xs: 2, sm: 8, md: 12 }} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }} >
-                            <Grid item sm={12} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center'  }}>
+                            <Grid item sm={12} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                                 <video playsInline autoPlay muted loop poster="/testimonial_thumb.png" width={'85%'}>
                                     <source src="/testimonial.mp4" type="video/mp4" />
                                     Your browser does not support this video.
@@ -149,7 +149,7 @@ export default function Home() {
                 </Stack>
 
                 {/* Our Teaching Section */}
-                <Stack direction="column" spacing={2} className="page_content_dark" sx={{ p: 2, display:'flex', justifyContent:'center', alignItems: 'center', textAlign: 'center' }}>
+                <Stack direction="column" spacing={2} className="page_content_dark" sx={{ p: 2, display: 'flex', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
                     <Typography
                         component="h3"
                         variant="h4"
