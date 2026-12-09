@@ -510,7 +510,7 @@ export default function RegisterForm() {
                                             Terms and Conditions
                                         </Link>{' '}
                                         and acknowledge the{' '}
-                                        <Link href="/pdf/client/public/pdf/Mini-Developer-privacy-policy.pdf">
+                                        <Link href="/pdf/Mini-Developer-privacy-policy.pdf">
                                             Privacy Policy
                                         </Link>.
                                     </Typography>
