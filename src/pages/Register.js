@@ -506,11 +506,11 @@ export default function RegisterForm() {
 
                                     <Typography component="p" sx={{ color: '#333440', fontWeight: 'bold', mt: 1, }}>
                                         I have read and agree to the{' '}
-                                        <Link href="/pdf/Mini-Developer-terms-conditions.pdf">
+                                        <Link href="/pdf/Mini-Developer-terms-conditions.pdf" target="_blank" rel="noopener noreferrer">
                                             Terms and Conditions
                                         </Link>{' '}
                                         and acknowledge the{' '}
-                                        <Link href="/pdf/Mini-Developer-privacy-policy.pdf">
+                                        <Link href="/pdf/Mini-Developer-privacy-policy.pdf" target="_blank" rel="noopener noreferrer">
                                             Privacy Policy
                                         </Link>.
                                     </Typography>
