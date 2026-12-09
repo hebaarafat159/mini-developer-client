@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { TextField, Stack, Typography, Button, Grid } from '@mui/material'
+import { TextField, Stack, Typography, Button, Grid, Checkbox, Link, FormControl, Box } from '@mui/material'
 import StudentRegisterComponent from '../components/StudentRegisterComponent'
 import ProgrameTypeComponent from '../components/ProgrameTypeComponent'
 import validator from "validator";
@@ -12,6 +12,7 @@ import { parse, isValid } from "date-fns";
 export default function RegisterForm() {
     const { courseId } = useParams();
     const [courseObject, setCourseObject] = useState({})
+    const [isAcceptTermsChecked, setIsAcceptTermsChecked] = useState(false);
     const navigate = useNavigate();
     const dateFormate = "dd/MM/yyyy"
 
@@ -47,7 +48,9 @@ export default function RegisterForm() {
                 email: '',
                 mobile: '',
                 hear_about_us: '',
-                questions: ''
+                questions: '',
+                accept_terms: false,
+                accept_markitting_news: false
             },
             children: [{ ...childObject }],
             course: null,
@@ -67,7 +70,8 @@ export default function RegisterForm() {
                 email: '',
                 mobile: '',
                 hear_about_us: '',
-                questions: ''
+                questions: '',
+                accept_terms: ''
             },
             children: [{ ...childErrorObject }],
             course: '',
@@ -121,6 +125,7 @@ export default function RegisterForm() {
     const validateForm = () => {
         let valid = true;
         const errorMesgs = { ...requestErrorMsgs };
+
         // Validate parent first name
         if (validator.isEmpty(requestData.parentData.first_name)) {
             errorMesgs.parentData.first_name = 'Parent first name is required';
@@ -251,8 +256,19 @@ export default function RegisterForm() {
     // send request data to server 
     function submit() {
 
-        if (validateForm()) {
+        if (isAcceptTermsChecked !== true) {
+            console.log('Please Accept our terms and conditions')
+            requestErrorMsgs.parentData.accept_terms = "Please Accept our terms and conditions"
+            // return
+        }
+        else {
+            console.log('Greate !!!! Please Accept our terms and conditions')
+            requestErrorMsgs.parentData.accept_terms = ""
+        }
 
+        if (validateForm() && isAcceptTermsChecked) {
+
+            requestData.parentData.accept_terms = isAcceptTermsChecked
             if (courseId !== undefined && courseId !== null && (!validator.isEmpty(courseId)) && courseId !== '0') requestData.course = { ...courseObject }
 
             // eslint-disable-next-line
@@ -456,13 +472,97 @@ export default function RegisterForm() {
                         </Grid>
                     </Grid>
 
+                    {/* Terma and conditions */}
+
+                    <Grid container spacing={1} alignItems="flex-start">
+                        {/* Error message */}
+                        {isAcceptTermsChecked !== true &&
+                            requestErrorMsgs.parentData.accept_terms && (
+                                <Typography
+                                    component="p"
+                                    sx={{
+                                        color: 'error.main',
+                                        fontWeight: 'bold',
+                                        mt: 0.5,
+                                        ml: 1.5
+                                    }}
+                                >
+                                    {requestErrorMsgs.parentData.accept_terms}
+                                </Typography>
+                            )
+                        }
+                        <Grid item xs={12}>
+                            <FormControl
+                                error={Boolean(requestErrorMsgs.parentData.accept_terms)}
+                                required>
+                                <Box display="flex" alignItems="flex-start">
+                                    <Checkbox
+                                        checked={isAcceptTermsChecked}
+                                        onChange={(event) => {
+                                            console.log(`terms and conditions cheked : ${event.target.checked}`)
+                                            setIsAcceptTermsChecked(event.target.checked);
+                                        }}
+                                    />
+
+                                    <Typography component="p" sx={{ color: '#333440', fontWeight: 'bold', mt: 1, }}>
+                                        I have read and agree to the{' '}
+                                        <Link href="/pdf/Mini-Developer-terms-conditions.pdf">
+                                            Terms and Conditions
+                                        </Link>{' '}
+                                        and acknowledge the{' '}
+                                        <Link href="/pdf/Mini_Developer_Safeguarding_Policy.pdf">
+                                            Privacy Policy
+                                        </Link>.
+                                    </Typography>
+                                </Box>
+
+                            </FormControl>
+                        </Grid>
+                    </Grid>
+
+                    {/* Markting emails News */}
+                    <Grid container spacing={1} alignItems="flex-start">
+                        <Grid item xs={12}>
+                            <FormControl
+                                error={Boolean(requestErrorMsgs.parentData.accept_markitting_news)}
+                                required>
+                                <Box display="flex" alignItems="flex-start">
+                                    <Checkbox
+                                        checked={requestData.parentData.accept_markitting_news}
+                                        onChange={(event) => {
+                                            const checked = event.target.checked;
+                                            setRequestData((prev) => ({
+                                                ...prev,
+                                                parentData: {
+                                                    ...prev.parentData,
+                                                    accept_markitting_news: checked,
+                                                },
+                                            }));
+
+                                        }} />
+
+                                    <Typography
+                                        component="p"
+                                        sx={{
+                                            color: '#333440',
+                                            fontWeight: 'bold',
+                                            mt: 1,
+                                        }}>
+                                        I would like to receive marketing emails and messages about Mini Developer's coding courses, updates and offers. I understand that I can unsubscribe at any time.
+                                    </Typography>
+                                </Box>
+                            </FormControl>
+                        </Grid>
+                    </Grid>
+
                 </Stack>
 
                 {/* Submit Button */}
                 <Button
                     variant="contained"
                     onClick={() => submit()}
-                    className={'black_btn'}> Submit </Button>
+                    className={(isAcceptTermsChecked) ? 'black_btn' : 'grey_btn'}> Submit </Button>
+
             </Stack>
         </Stack>
     )
