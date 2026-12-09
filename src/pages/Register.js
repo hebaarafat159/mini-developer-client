@@ -492,31 +492,65 @@ export default function RegisterForm() {
                             )
                         }
                         <Grid item xs={12}>
+
                             <FormControl
                                 error={Boolean(requestErrorMsgs.parentData.accept_terms)}
-                                required>
-                                <Box display="flex" alignItems="flex-start">
+                                required
+                                fullWidth
+                            >
+                                <Box
+                                    display="flex"
+                                    alignItems="flex-start"
+                                    width="100%"
+                                >
                                     <Checkbox
                                         checked={isAcceptTermsChecked}
                                         onChange={(event) => {
-                                            console.log(`terms and conditions cheked : ${event.target.checked}`)
                                             setIsAcceptTermsChecked(event.target.checked);
+                                        }}
+                                        sx={{
+                                            p: 0.5,
+                                            mr: 1,
+                                            mt: 0.2,
+                                            flexShrink: 0
                                         }}
                                     />
 
-                                    <Typography component="p" sx={{ fontSize: 12, color: '#333440', fontWeight: 'bold', mt: 1, display: 'flex', alignItems: 'center' }}>
+                                    <Typography
+                                        component="p"
+                                        sx={{
+                                            fontSize: 12,
+                                            color: '#333440',
+                                            fontWeight: 'bold',
+                                            lineHeight: 1.6,
+                                            mt: 0.5,
+                                            mb: 0,
+                                            flex: 1,
+                                            minWidth: 0,
+                                            wordBreak: 'normal'
+                                        }}
+                                    >
                                         I have read and agree to the{' '}
-                                        <Link href="/pdf/Mini-Developer-terms-conditions.pdf" target="_blank" rel="noopener noreferrer">
+                                        <Link
+                                            href="/pdf/Mini-Developer-terms-conditions.pdf"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
                                             Terms and Conditions
-                                        </Link>{' '}
-                                        and acknowledge the{' '}
-                                        <Link href="/pdf/Mini-Developer-privacy-policy.pdf" target="_blank" rel="noopener noreferrer">
+                                        </Link>
+                                        {' '}and acknowledge the{' '}
+                                        <Link
+                                            href="/pdf/Mini-Developer-privacy-policy.pdf"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
                                             Privacy Policy
-                                        </Link>. <span style={{ color: 'red' }}> * </span>
+                                        </Link>
+                                        . <span style={{ color: 'red' }}>*</span>
                                     </Typography>
                                 </Box>
-
                             </FormControl>
+
                         </Grid>
                     </Grid>
 
