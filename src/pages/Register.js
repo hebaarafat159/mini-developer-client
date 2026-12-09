@@ -504,7 +504,7 @@ export default function RegisterForm() {
                                         }}
                                     />
 
-                                    <Typography component="p" sx={{ color: '#333440', fontWeight: 'bold', mt: 1, }}>
+                                    <Typography component="p" sx={{ fontSize: 12, color: '#333440', fontWeight: 'bold', mt: 1, display: 'flex', alignItems: 'center' }}>
                                         I have read and agree to the{' '}
                                         <Link href="/pdf/Mini-Developer-terms-conditions.pdf" target="_blank" rel="noopener noreferrer">
                                             Terms and Conditions
@@ -512,7 +512,7 @@ export default function RegisterForm() {
                                         and acknowledge the{' '}
                                         <Link href="/pdf/Mini-Developer-privacy-policy.pdf" target="_blank" rel="noopener noreferrer">
                                             Privacy Policy
-                                        </Link>.
+                                        </Link>. <span style={{ color: 'red' }}> * </span>
                                     </Typography>
                                 </Box>
 
@@ -541,13 +541,7 @@ export default function RegisterForm() {
 
                                         }} />
 
-                                    <Typography
-                                        component="p"
-                                        sx={{
-                                            color: '#333440',
-                                            fontWeight: 'bold',
-                                            mt: 1,
-                                        }}>
+                                    <Typography component="p" sx={{ fontSize: 12, color: '#333440', fontWeight: 'bold', mt: 1, display: 'flex', alignItems: 'center' }} >
                                         I would like to receive marketing emails and messages about Mini Developer's coding courses, updates and offers. I understand that I can unsubscribe at any time.
                                     </Typography>
                                 </Box>
