@@ -34,8 +34,14 @@ export default function FooterContactUs() {
                     <img src={instagram_icon} loading="lazy" alt="" width={'30vmin'} />
                 </a>
             </Grid>
+            <Grid item xs={8} sx={{ display: 'flex', direction: 'row', justifyContent: 'center', alignItems: 'center' }}>
+                <Typography variant='p' style={{ textAlign: 'center', fontSize: 12, padding: '1vmin' }}> <Link sx={{ color: 'black', textDecoration: 'underline' }} href="/pdf/Mini-Developer-terms-conditions.pdf" target="_blank" rel="noopener noreferrer">Terms and Conditions</Link></Typography>
+                <Typography variant='p' style={{ textAlign: 'center', fontSize: 12, padding: '1vmin' }}> <Link sx={{ color: 'black', textDecoration: 'underline' }} href="/pdf/Mini-Developer-privacy-policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</Link></Typography>
+                <Typography variant='p' style={{ textAlign: 'center', fontSize: 12, padding: '1vmin' }}> <Link sx={{ color: 'black', textDecoration: 'underline' }} href="/pdf/Mini_Developer_Safeguarding_Policy.pdf" target="_blank" rel="noopener noreferrer">Safeguarding Policy</Link></Typography>
+            </Grid>
+            <Typography variant='p' style={{ textAlign: 'center', fontSize: 8, padding: '1vmin', sx: { color: '#D3D3D3' } }}>Mini Developer LLP is a limited liability partnership registered in England and Wales (Company No. OC449694). Registered office (not a teaching venue): 124 City Road, London, United Kingdom, EC1V 2NX.</Typography>
             <Typography variant='p' style={{ textAlign: 'center', fontSize: 12, padding: '2vmin' }}>©2023 by Mini Developer.</Typography>
-            <Typography variant='p' style={{ textAlign: 'center', fontSize: 10, padding: '0.5vmin' }}> <Link sx={{ color: 'black', textDecoration: 'underline' }} href="/pdf/Mini_Developer_Safeguarding_Policy.pdf">Safeguarding Policy</Link></Typography>
+
         </Stack>
 
     )
