@@ -88,7 +88,7 @@ export default function StudentRegisterComponent({ index, requestData, requestEr
                 </Grid>
 
                 {/* Age */}
-                {/* <Grid item xs={2} md={2}>
+                <Grid item xs={2} md={2}>
                     <TextField
                         required
                         label="Age"
@@ -96,17 +96,17 @@ export default function StudentRegisterComponent({ index, requestData, requestEr
                         InputLabelProps={{
                             shrink: true,
                         }}
-                        inputProps={{ min: minAge, max: maxAge }}
+                        // iinputProps={{ min: minAge, max: maxAge }}
                         defaultValue={requestData.children[index].age}
                         value={requestData.children[index].age}
                         onChange={(event) => updateChildProperty(index, Object.keys(requestData.children[index])[2], event.target.value)}
                         error={Boolean(requestErrorMsgs.children[index].age)}
                         helperText={requestErrorMsgs.children[index].age}
                         fullWidth />
-                </Grid> */}
+                </Grid>
 
                 {/* Date of Birth */}
-                <Grid item xs={8} md={4}>
+                {/* <Grid item xs={8} md={4}>
                     <TextField
                         required
                         label="Date Of Birth"
@@ -117,7 +117,7 @@ export default function StudentRegisterComponent({ index, requestData, requestEr
                         error={Boolean(requestErrorMsgs.children[index].dob)}
                         helperText={requestErrorMsgs.children[index].dob}
                         />
-                </Grid>
+                </Grid> */}
                 <Grid item xs={12}>
                     {/* does your child have a computer */}
                     <YesOrNoComponent displayText={'Does your child have a Computer?'} handleSelection={handleHasComputerSelection} selectedValue={false} />

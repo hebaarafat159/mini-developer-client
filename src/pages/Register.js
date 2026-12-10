@@ -7,6 +7,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { experimentalStyled as styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import SEOComponent from '../components/SEOComponent.js'
+// eslint-disable-next-line 
 import { parse, isValid } from "date-fns";
 
 export default function RegisterForm() {
@@ -207,30 +208,30 @@ export default function RegisterForm() {
                 }
 
                 // check child age
-                // if (validator.isEmpty(childObject.age)) {
-                //     errorMesgs.children[index].age = 'This field is required'
-                //     valid = false;
-                // } 
-                // else {
-                //     errorMesgs.children[index].age = ''
-                // }
-
-                // check child Date of birth
-                if (validator.isEmpty(childObject.dob)) {
-                    errorMesgs.children[index].dob = 'This field is required'
+                if (validator.isEmpty(childObject.age)) {
+                    errorMesgs.children[index].age = 'This field is required'
                     valid = false;
                 }
                 else {
-
-                    const parsedDate = parse(childObject.dob, dateFormate, new Date());
-
-                    valid = isValid(parsedDate);
-                    if (!valid) {
-                        errorMesgs.children[index].dob = `Invalid date. Please enter the correct format ${dateFormate}`
-                    } else {
-                        errorMesgs.children[index].dob = ''
-                    }
+                    errorMesgs.children[index].age = ''
                 }
+
+                // check child Date of birth
+                // if (validator.isEmpty(childObject.dob)) {
+                //     errorMesgs.children[index].dob = 'This field is required'
+                //     valid = false;
+                // }
+                // else {
+
+                //     const parsedDate = parse(childObject.dob, dateFormate, new Date());
+
+                //     valid = isValid(parsedDate);
+                //     if (!valid) {
+                //         errorMesgs.children[index].dob = `Invalid date. Please enter the correct format ${dateFormate}`
+                //     } else {
+                //         errorMesgs.children[index].dob = ''
+                //     }
+                // }
             })
         }
 
@@ -255,7 +256,7 @@ export default function RegisterForm() {
 
     // send request data to server 
     function submit() {
-
+        console.log('Submit is pressed')
         if (isAcceptTermsChecked !== true) {
             console.log('Please Accept our terms and conditions')
             requestErrorMsgs.parentData.accept_terms = "Please Accept our terms and conditions"
@@ -268,15 +269,16 @@ export default function RegisterForm() {
 
         if (validateForm() && isAcceptTermsChecked) {
 
+            console.log('Submit is pressed')
             requestData.parentData.accept_terms = isAcceptTermsChecked
             if (courseId !== undefined && courseId !== null && (!validator.isEmpty(courseId)) && courseId !== '0') requestData.course = { ...courseObject }
 
             // eslint-disable-next-line
-            requestData.children.map((childObject, index) => {
-                // calculate child age when the dob is valid
-                calculateChildAge(childObject)
-            })
-            // alert(JSON.stringify(requestData));
+            // requestData.children.map((childObject, index) => {
+            //     // calculate child age when the dob is valid
+            //     calculateChildAge(childObject)
+            // })
+            alert(JSON.stringify(requestData));
             fetch(`${process.env.REACT_APP_URL_APP_PATH}/classrooms/register`,
                 {
                     method: "POST",
