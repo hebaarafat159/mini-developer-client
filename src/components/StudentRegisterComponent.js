@@ -88,7 +88,7 @@ export default function StudentRegisterComponent({ index, requestData, requestEr
                 </Grid>
 
                 {/* Age */}
-                <Grid item xs={2} md={2}>
+                <Grid item xs={6} md={2}>
                     <TextField
                         required
                         label="Age"
