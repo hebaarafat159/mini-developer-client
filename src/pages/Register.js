@@ -278,7 +278,7 @@ export default function RegisterForm() {
             //     // calculate child age when the dob is valid
             //     calculateChildAge(childObject)
             // })
-            alert(JSON.stringify(requestData));
+            // alert(JSON.stringify(requestData));
             fetch(`${process.env.REACT_APP_URL_APP_PATH}/classrooms/register`,
                 {
                     method: "POST",
@@ -591,7 +591,8 @@ export default function RegisterForm() {
                 <Button
                     variant="contained"
                     onClick={() => submit()}
-                    className={(isAcceptTermsChecked) ? 'black_btn' : 'grey_btn'}> Submit </Button>
+                    className={'black_btn'}> Submit </Button>
+                {/* // className={(isAcceptTermsChecked) ? 'black_btn' : 'grey_btn'}> Submit </Button> */}
 
             </Stack>
         </Stack>
