@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Stack, Typography, TextField, Grid, Button } from '@mui/material'
+import { Stack, Typography, TextField, Grid, Button, Link } from '@mui/material'
 import validator from "validator";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -309,6 +309,16 @@ export default function ContactUs() {
                             </Grid>
                         </Grid>
 
+                        <Typography component="p" sx={{ fontSize: 10, color: '#333440', fontWeight: 'normal', mt: 1 }} >
+                            Your information will be handled in accordance with our {' '}
+                            <Link
+                                href="/pdf/Mini-Developer-privacy-policy.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Privacy Policy
+                            </Link>
+                        </Typography>
                         {/* Submit Button */}
                         <Button
                             variant="contained"

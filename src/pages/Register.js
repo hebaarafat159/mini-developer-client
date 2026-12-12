@@ -587,9 +587,6 @@ export default function RegisterForm() {
 
                 </Stack>
 
-                <Typography component="p" sx={{ fontSize: 9, color: '#333440', fontWeight: 'normal', mt: 1, display: 'flex', alignItems: 'center' }} >
-                    Your information will be handled in accordance with our Privacy Policy.
-                </Typography>
                 {/* Submit Button */}
                 <Button
                     variant="contained"
