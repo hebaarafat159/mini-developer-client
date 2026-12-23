@@ -122,6 +122,13 @@ export default function RegisterForm() {
         childObject.age = age
     }
 
+
+    function isValidMobile(value) {
+        const cleaned = value.replace(/[\s()-]/g, ""); // ignore formatting
+        return /^\+?[1-9]\d{7,14}$|^0\d{9,10}$/.test(cleaned);
+    }
+
+
     // validated request object before sending to the server 
     const validateForm = () => {
         let valid = true;
@@ -158,7 +165,8 @@ export default function RegisterForm() {
         if (validator.isEmpty(requestData.parentData.mobile)) {
             errorMesgs.parentData.mobile = 'Mobile is required';
             valid = false;
-        } else if (!validator.isMobilePhone(requestData.parentData.mobile)) {
+        } else if (!isValidMobile(requestData.parentData.mobile)) {
+            // else if (!validator.isMobilePhone(requestData.parentData.mobile)) {
             errorMesgs.parentData.mobile = 'Invalid mobile number';
             valid = false;
         } else {
