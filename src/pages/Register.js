@@ -123,7 +123,12 @@ export default function RegisterForm() {
     }
 
 
-    function isValidMobile(value) {
+    function isValidMobile(input) {
+        const value = input
+            .normalize("NFKC")            // full-width characters → normal ones
+            .replace(/\p{Cf}/gu, "")      // remove invisible characters
+            .replace(/[\p{Pd}\u2212]/gu, "-") // any dash → "-"
+            .trim();
         // optional + at the start, then digits and formatting
         if (!/^\+?[\d\s().-]+$/.test(value.trim())) return false;
 
