@@ -124,8 +124,13 @@ export default function RegisterForm() {
 
 
     function isValidMobile(value) {
-        const cleaned = value.replace(/[\s()-]/g, ""); // ignore formatting
-        return /^\+?[1-9]\d{7,14}$|^0\d{9,10}$/.test(cleaned);
+        // optional + at the start, then digits and formatting
+        if (!/^\+?[\d\s().-]+$/.test(value.trim())) return false;
+
+        const cleaned = value.trim().replace(/(?!^\+)\D/g, "");
+        const digits = cleaned.replace(/^(\+|00|0)/, "");// + or 0 or 00 doesn't count towards length
+
+        return digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
     }
 
 
